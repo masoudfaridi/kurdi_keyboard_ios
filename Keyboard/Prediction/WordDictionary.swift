@@ -1,6 +1,6 @@
 import Foundation
 
-/// Read-only word list loaded from `<lang>.dict` ("word\tfreq", freq 1..255, most frequent
+/// Read-only word list loaded from `<lang>.words` ("word\tfreq", freq 1..255, most frequent
 /// first). Words are indexed by their normalized key so prefix lookups are a binary search.
 ///
 /// Port of `com.kurdikeyboard.predict.WordDictionary`. Storage is compact (keyboard extensions
@@ -64,10 +64,10 @@ public final class WordDictionary {
         }
     }
 
-    /// Loads `<lang>.dict` from a bundle (flat resource name, e.g. "ckb.dict").
+    /// Loads `<lang>.words` from a bundle (flat resource name, e.g. "ckb.words").
     public static func load(lang: String, bundle: Bundle = .main) throws -> WordDictionary {
-        guard let url = bundle.url(forResource: lang, withExtension: "dict") else {
-            throw CocoaError(.fileNoSuchFile, userInfo: [NSFilePathErrorKey: "\(lang).dict"])
+        guard let url = bundle.url(forResource: lang, withExtension: "words") else {
+            throw CocoaError(.fileNoSuchFile, userInfo: [NSFilePathErrorKey: "\(lang).words"])
         }
         return try load(lang: lang, url: url)
     }

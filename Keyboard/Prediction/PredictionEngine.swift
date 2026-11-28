@@ -4,7 +4,7 @@ import Foundation
  Word prediction for English ("en"), Persian ("fa") and Central Kurdish / Sorani ("ckb").
  Port of `com.kurdikeyboard.predict.PredictionEngine` (same algorithm and scoring constants).
 
- Dictionaries (`en.dict`, `fa.dict`, `ckb.dict` in the bundle) load on a background queue; until
+ Dictionaries (`en.words`, `fa.words`, `ckb.words` in the bundle) load on a background queue; until
  a language is loaded its dictionary suggestions are simply empty. Everything the user types is
  learned locally (`UserHistory`, one file per language: `<historyDirectory>/history_<lang>.txt`)
  and boosts later suggestions and next-word predictions.
@@ -107,7 +107,7 @@ public final class PredictionEngine {
 
     /// - Parameters:
     ///   - historyDirectory: folder for `history_<lang>.txt` (nil = history kept in memory only)
-    ///   - bundle: where `<lang>.dict` is found; nil = never load automatically (use `putDictionary`)
+    ///   - bundle: where `<lang>.words` is found; nil = never load automatically (use `putDictionary`)
     public init(historyDirectory: URL?, bundle: Bundle? = .main) {
         self.historyDirectory = historyDirectory
         self.bundle = bundle

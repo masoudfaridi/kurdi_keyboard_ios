@@ -1,4 +1,4 @@
 * text=auto eol=lf
-*.dict binary
+*.words binary
 *.png binary
 *.jpg binary
