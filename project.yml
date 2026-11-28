@@ -1,0 +1,64 @@
+# XcodeGen spec. On a Mac:  brew install xcodegen && xcodegen generate  → KurdiKeyboard.xcodeproj
+name: KurdiKeyboard
+options:
+  bundleIdPrefix: com.kurdikeyboard
+  deploymentTarget:
+    iOS: "15.0"
+  developmentLanguage: fa
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "2.7.0"
+    CURRENT_PROJECT_VERSION: "270"
+    DEVELOPMENT_TEAM: ""          # set your Apple team id here
+    CODE_SIGN_STYLE: Automatic
+targets:
+  KurdiKeyboard:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kurdikeyboard.app
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/App.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - target: KeyboardExtension
+  KeyboardExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Keyboard
+        excludes:
+          - "Resources/dict/NOTICE.txt"
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kurdikeyboard.app.keyboard
+        PRODUCT_NAME: KurdiKeyboardExtension
+        INFOPLIST_FILE: Keyboard/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Keyboard/Keyboard.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        APPLICATION_EXTENSION_API_ONLY: YES
+  KurdiKeyboardTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+      - path: Keyboard/Prediction
+      - path: Keyboard/Resources/dict
+        buildPhase: resources
+    dependencies:
+      - target: KurdiKeyboard
+schemes:
+  KurdiKeyboard:
+    build:
+      targets:
+        KurdiKeyboard: all
+        KeyboardExtension: all
+    test:
+      targets:
+        - KurdiKeyboardTests
