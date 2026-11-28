@@ -89,7 +89,6 @@ struct ReadySentencesView: View {
         }
         .sheet(item: $editor, onDismiss: reload) { target in
             ReadySentenceEditor(target: target)
-                .environment(\.layoutDirection, .rightToLeft)
                 .environment(\.locale, Locale(identifier: "fa_IR"))
         }
         .alert("حذف", isPresented: Binding(get: { pendingDelete != nil },
