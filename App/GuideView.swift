@@ -8,8 +8,8 @@ struct GuideView: View {
     @State private var testText = ""
 
     var body: some View {
-        List {
-            Section {
+        RTLForm {
+            FormSection {
                 VStack(spacing: 8) {
                     Image(systemName: "keyboard")
                         .font(.system(size: 40, weight: .regular))
@@ -27,7 +27,7 @@ struct GuideView: View {
                 .padding(.vertical, 8)
             }
 
-            Section(header: Text("راه‌اندازی کیبورد")) {
+            FormSection(header: Text("راه‌اندازی کیبورد")) {
                 GuideStepRow(number: 1,
                              title: "افزودن کیبورد",
                              text: "به تنظیمات گوشی بروید:\nSettings › General › Keyboard › Keyboards › Add New Keyboard\n(تنظیمات › عمومی › صفحه‌کلید › صفحه‌کلیدها › افزودن صفحه‌کلید جدید)\nو از بخش کیبوردهای دیگر، «کیبورد ماپریس» را انتخاب کنید.")
@@ -48,7 +48,7 @@ struct GuideView: View {
                     .foregroundColor(.secondary)
             }
 
-            Section(header: Text("چرا «اجازه دسترسی کامل» لازم است؟"),
+            FormSection(header: Text("چرا «اجازه دسترسی کامل» لازم است؟"),
                     footer: Text("کیبورد ماپریس هیچ چیزی را به اینترنت نمی‌فرستد. کلمات یادگرفته‌شده، کلیپ‌بورد و جمله‌های آماده فقط روی همین گوشی می‌مانند.")) {
                 FullAccessReasonRow(icon: "iphone.radiowaves.left.and.right", text: "لرزش کوتاه هنگام لمس کلیدها")
                 FullAccessReasonRow(icon: "speaker.wave.2", text: "صدای کلیک هنگام تایپ")
@@ -56,18 +56,18 @@ struct GuideView: View {
                 FullAccessReasonRow(icon: "square.and.arrow.down", text: "ذخیره تنظیمات، جمله‌های آماده و کلمات یادگرفته‌شده از داخل کیبورد")
             }
 
-            Section(header: Text("امتحان کنید")) {
+            FormSection(header: Text("امتحان کنید")) {
                 TextField("اینجا تایپ کنید و کیبورد را امتحان کنید…", text: $testText)
                     .padding(.vertical, 6)
             }
 
-            Section(header: Text("زبان‌های کیبورد"),
+            FormSection(header: Text("زبان‌های کیبورد"),
                     footer: Text("انگلیسی همیشه فعال است. با نگه داشتن کلید فاصله بین زبان‌ها جابجا شوید.")) {
                 ToggleRow(title: "فارسی", isOn: $model.langPersian)
                 ToggleRow(title: "کُردی (سورانی)", summary: "کُردی سورانی با حروف ڕ ڵ ێ ۆ ڤ", isOn: $model.langKurdish)
             }
 
-            Section {
+            FormSection {
                 NavigationLink(destination: FeatureGuideView()) {
                     SettingsLinkLabel(title: "راهنمای استفاده از کیبورد",
                                       summary: "معرفی امکانات کیبورد",
@@ -76,7 +76,6 @@ struct GuideView: View {
                 }
             }
         }
-        .listStyle(InsetGroupedListStyle())
         .navigationTitle("کیبورد ماپریس")
         .onAppear {
             if !AppSettings.shared.guideShown { AppSettings.shared.guideShown = true }

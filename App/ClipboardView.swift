@@ -8,8 +8,8 @@ struct ClipboardView: View {
     @State private var toast: String?
 
     var body: some View {
-        List {
-            Section(footer: Text("iOS فقط وقتی کیبورد باز است و «اجازه دسترسی کامل» روشن است اجازه خواندن کلیپ‌بورد را می‌دهد؛ پس متن‌هایی که کپی می‌کنید وقتی کیبورد را دوباره باز کنید اینجا ذخیره می‌شوند.")) {
+        RTLForm {
+            FormSection(footer: Text("iOS فقط وقتی کیبورد باز است و «اجازه دسترسی کامل» روشن است اجازه خواندن کلیپ‌بورد را می‌دهد؛ پس متن‌هایی که کپی می‌کنید وقتی کیبورد را دوباره باز کنید اینجا ذخیره می‌شوند.")) {
                 if items.isEmpty {
                     Text("هنوز متنی کپی نکرده‌اید. متن‌هایی که کپی کنید اینجا می‌آیند.")
                         .foregroundColor(.secondary)
@@ -51,7 +51,6 @@ struct ClipboardView: View {
                 }
             }
         }
-        .listStyle(InsetGroupedListStyle())
         .refreshable { reload() }
         .navigationTitle("کلیپ‌بورد")
         .toolbar {

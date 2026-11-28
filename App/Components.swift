@@ -97,7 +97,14 @@ struct SettingsLinkLabel: View {
                     .foregroundColor(.secondary)
                     .lineLimit(2)
             }
+            Spacer(minLength: 4)
+            // "forward" chevron: points left in this right-to-left app
+            Image(systemName: "chevron.forward")
+                .font(.footnote.weight(.semibold))
+                .foregroundColor(Color(UIColor.tertiaryLabel))
         }
+        .foregroundColor(.primary)
+        .contentShape(Rectangle())
         .padding(.vertical, 2)
     }
 }
@@ -145,5 +152,72 @@ enum AppInfo {
     static func openSystemSettings() {
         guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
         UIApplication.shared.open(url, options: [:], completionHandler: nil)
+    }
+}
+
+// MARK: - RTL-safe form (replaces List / Form)
+
+/// Grouped "settings" page drawn with plain SwiftUI (ScrollView + cards).
+/// List / Form are UIKit-backed: on a phone set to an LTR language their cells came out mirrored
+/// (text reversed) in this right-to-left app, so every screen uses this instead.
+struct RTLForm<Content: View>: View {
+    private let content: Content
+    init(@ViewBuilder content: () -> Content) { self.content = content() }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) { content }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .background(Color(UIColor.systemGroupedBackground).ignoresSafeArea())
+    }
+}
+
+/// One rounded card of rows with an optional header and footer, like an inset-grouped Section.
+struct FormSection<Content: View>: View {
+    private let header: Text?
+    private let footer: Text?
+    private let content: Content
+
+    init(header: Text? = nil, footer: Text? = nil, @ViewBuilder content: () -> Content) {
+        self.header = header
+        self.footer = footer
+        self.content = content()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if let h = header {
+                h.font(.footnote).foregroundColor(.secondary).padding(.horizontal, 16)
+            }
+            _VariadicView.Tree(DividedRows()) { content }
+                .background(RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(Color(UIColor.secondarySystemGroupedBackground)))
+            if let f = footer {
+                f.font(.footnote).foregroundColor(.secondary).padding(.horizontal, 16)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+}
+
+/// Lays out the rows of a FormSection with thin separators between them.
+private struct DividedRows: _VariadicView_MultiViewRoot {
+    func body(children: _VariadicView.Children) -> some View {
+        let last = children.last?.id
+        return VStack(alignment: .leading, spacing: 0) {
+            ForEach(children) { child in
+                child
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                if child.id != last {
+                    Divider().padding(.leading, 16)
+                }
+            }
+        }
     }
 }

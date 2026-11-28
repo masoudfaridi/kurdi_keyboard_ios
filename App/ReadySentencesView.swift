@@ -17,7 +17,7 @@ struct ReadySentencesView: View {
     }
 
     var body: some View {
-        List {
+        RTLForm {
             if items.isEmpty {
                 Text("هنوز جمله آماده‌ای ندارید. با دکمه + بسازید؛ مثلاً عنوان «بانک ملی» و مقدار شماره کارت.")
                     .foregroundColor(.secondary)
@@ -26,6 +26,7 @@ struct ReadySentencesView: View {
                 Text("جمله‌ای با این عنوان پیدا نشد.")
                     .foregroundColor(.secondary)
             }
+            FormSection {
             ForEach(shown) { item in
                 Button {
                     editor = .edit(item)
@@ -73,8 +74,8 @@ struct ReadySentencesView: View {
                     }
                 }
             }
+            }
         }
-        .listStyle(InsetGroupedListStyle())
         .searchable(text: $query, prompt: "جستجوی عنوان")
         .navigationTitle("جمله‌های آماده")
         .toolbar {
@@ -168,11 +169,11 @@ struct ReadySentenceEditor: View {
 
     var body: some View {
         NavigationView {
-            Form {
-                Section(header: Text("عنوان")) {
+            RTLForm {
+                FormSection(header: Text("عنوان")) {
                     TextField("عنوان (مثلاً: بانک ملی)", text: $title)
                 }
-                Section(header: Text("مقدار"), footer: Text("متنی که با یک لمس تایپ می‌شود")) {
+                FormSection(header: Text("مقدار"), footer: Text("متنی که با یک لمس تایپ می‌شود")) {
                     TextEditor(text: $value)
                         .frame(minHeight: 140)
                 }

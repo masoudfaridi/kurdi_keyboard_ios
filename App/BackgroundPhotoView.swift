@@ -23,13 +23,12 @@ struct BackgroundPhotoView: View {
     }
 
     var body: some View {
-        Form {
-            Section {
+        RTLForm {
+            FormSection {
                 previewCard
-                    .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
             }
 
-            Section(footer: Text("لطفا از عکس با حجم کم استفاده کنید. عکس کوچک‌شده (حداکثر ۱۶۰۰ پیکسل) فقط روی همین گوشی ذخیره می‌شود.")) {
+            FormSection(footer: Text("لطفا از عکس با حجم کم استفاده کنید. عکس کوچک‌شده (حداکثر ۱۶۰۰ پیکسل) فقط روی همین گوشی ذخیره می‌شود.")) {
                 ToggleRow(title: "استفاده از عکس دلخواه",
                           summary: "به جای رنگ تم، عکس انتخابی شما پشت کلیدها نمایش داده می‌شود",
                           isOn: $model.photoBackground)
@@ -59,7 +58,7 @@ struct BackgroundPhotoView: View {
                 }
             }
 
-            Section(header: Text("میزان پررنگی کلیدها روی عکس")) {
+            FormSection(header: Text("میزان پررنگی کلیدها روی عکس")) {
                 SliderRow(title: "پررنگی کلیدها", value: $model.keyOpacityPercent,
                           range: 40...220, step: 5, display: BackgroundPhotoView.opacityText)
             }

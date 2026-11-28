@@ -5,8 +5,8 @@ import UIKit
 struct SettingsView: View {
 
     var body: some View {
-        List {
-            Section {
+        RTLForm {
+            FormSection {
                 NavigationLink(destination: LookSettingsView()) {
                     SettingsLinkLabel(title: "ظاهر و تم",
                                       summary: "تم کیبورد، اندازه حروف، نمایش کلید هنگام تایپ، عکس پس‌زمینه",
@@ -39,7 +39,7 @@ struct SettingsView: View {
                 }
             }
 
-            Section(header: Text("راهنما و درباره")) {
+            FormSection(header: Text("راهنما و درباره")) {
                 NavigationLink(destination: FeatureGuideView()) {
                     SettingsLinkLabel(title: "راهنمای استفاده از کیبورد",
                                       summary: "آموزش همه امکانات کیبورد",
@@ -56,7 +56,6 @@ struct SettingsView: View {
                 AboutRow()
             }
         }
-        .listStyle(InsetGroupedListStyle())
         .navigationTitle("تنظیمات کیبورد")
     }
 }
@@ -110,8 +109,8 @@ struct LookSettingsView: View {
     private var hasPhoto: Bool { FileManager.default.fileExists(atPath: AppSettings.backgroundPhotoURL.path) }
 
     var body: some View {
-        Form {
-            Section(header: Text("تم")) {
+        RTLForm {
+            FormSection(header: Text("تم")) {
                 NavigationLink(destination: ThemePickerView()) {
                     HStack(spacing: 12) {
                         VStack(alignment: .leading, spacing: 2) {
@@ -135,7 +134,7 @@ struct LookSettingsView: View {
                           range: 70...140, step: 5, display: PersianDigits.percent)
             }
 
-            Section(header: Text("نمایش کلید هنگام تایپ")) {
+            FormSection(header: Text("نمایش کلید هنگام تایپ")) {
                 ToggleRow(title: "نمایش حرف بالای انگشت",
                           summary: "هنگام لمس هر کلید، حرف آن بزرگ بالای انگشت نمایش داده می‌شود",
                           isOn: $model.showPreview)
@@ -154,7 +153,7 @@ struct LookSettingsView: View {
                     .disabled(!model.showPreview)
             }
 
-            Section(header: Text("عکس پس‌زمینه"),
+            FormSection(header: Text("عکس پس‌زمینه"),
                     footer: Text(model.photoBackground && !hasPhoto
                                  ? "هنوز عکسی انتخاب نشده است؛ تا انتخاب عکس، رنگ تم نمایش داده می‌شود."
                                  : "")) {
@@ -174,7 +173,7 @@ struct LookSettingsView: View {
                     .disabled(!model.photoBackground)
             }
 
-            Section(header: Text("نوار ابزار")) {
+            FormSection(header: Text("نوار ابزار")) {
                 ToggleRow(title: "پنهان کردن دکمه جمله‌های آماده",
                           summary: "دکمه سمت چپ نوار ابزار نمایش داده نشود",
                           isOn: $model.hideReadyButton)
@@ -195,8 +194,8 @@ struct PredictionSettingsView: View {
     @State private var cleared = false
 
     var body: some View {
-        Form {
-            Section(footer: Text("نکته: با نگه داشتن کلید پایین سمت چپ (ایموجی)، نوار پیش‌بینی و ابزار پنهان یا نمایش داده می‌شود")) {
+        RTLForm {
+            FormSection(footer: Text("نکته: با نگه داشتن کلید پایین سمت چپ (ایموجی)، نوار پیش‌بینی و ابزار پنهان یا نمایش داده می‌شود")) {
                 ToggleRow(title: "پیش‌بینی کلمات",
                           summary: "هنگام تایپ، کلمات پیشنهادی بالای کیبورد نمایش داده شوند",
                           isOn: $model.prediction)
@@ -210,7 +209,7 @@ struct PredictionSettingsView: View {
                           isOn: $model.autoSpace)
             }
 
-            Section(footer: Text(cleared ? "کلمات یادگرفته‌شده پاک شدند"
+            FormSection(footer: Text(cleared ? "کلمات یادگرفته‌شده پاک شدند"
                                          : "کیبورد کلماتی را که تایپ می‌کنید فقط روی همین گوشی ذخیره می‌کند")) {
                 Button(role: .destructive) {
                     confirmClear = true
@@ -246,8 +245,8 @@ struct SpaceSettingsView: View {
     @EnvironmentObject private var model: SettingsModel
 
     var body: some View {
-        Form {
-            Section(header: Text("حرکات کلید فاصله")) {
+        RTLForm {
+            FormSection(header: Text("حرکات کلید فاصله")) {
                 ToggleRow(title: "جابجایی مکان‌نما با کشیدن روی فاصله",
                           summary: "انگشت را روی کلید فاصله به چپ و راست بکشید",
                           isOn: $model.spaceCursor)
@@ -271,13 +270,13 @@ struct LanguageSettingsView: View {
     @EnvironmentObject private var model: SettingsModel
 
     var body: some View {
-        Form {
-            Section(header: Text("زبان‌های فعال"), footer: Text("انگلیسی همیشه فعال است")) {
+        RTLForm {
+            FormSection(header: Text("زبان‌های فعال"), footer: Text("انگلیسی همیشه فعال است")) {
                 ToggleRow(title: "فارسی", isOn: $model.langPersian)
                 ToggleRow(title: "کُردی (سورانی)", summary: "کُردی سورانی با حروف ڕ ڵ ێ ۆ ڤ", isOn: $model.langKurdish)
             }
 
-            Section(header: Text("کُردی")) {
+            FormSection(header: Text("کُردی")) {
                 ToggleRow(title: "چیدمان کامل کُردی",
                           summary: "همه حروف کُردی هر کدام کلید جدا داشته باشند (بدون نیاز به ضربه دوتایی)",
                           isOn: $model.kurdishExtended)
@@ -288,7 +287,7 @@ struct LanguageSettingsView: View {
                     .disabled(!model.langKurdish)
             }
 
-            Section(header: Text("ضربه دوتایی")) {
+            FormSection(header: Text("ضربه دوتایی")) {
                 ToggleRow(title: "ضربه دوتایی در فارسی",
                           summary: "با دو بار زدن سریع، حرف دوم کلید تایپ می‌شود (مثلاً د ← ذ)",
                           isOn: $model.doubleTapPersian)
@@ -310,8 +309,8 @@ struct FeedbackSettingsView: View {
     @EnvironmentObject private var model: SettingsModel
 
     var body: some View {
-        Form {
-            Section(header: Text("صدا و لرزش"),
+        RTLForm {
+            FormSection(header: Text("صدا و لرزش"),
                     footer: Text("لرزش و صدای کلیک فقط وقتی کار می‌کنند که «اجازه دسترسی کامل» (Allow Full Access) برای کیبورد روشن باشد.")) {
                 ToggleRow(title: "لرزش", summary: "لرزش کوتاه هنگام لمس کلید", isOn: $model.vibrate)
                 SliderRow(title: "شدت لرزش", value: $model.vibrateStrength, range: 10...100, step: 5,
@@ -322,7 +321,7 @@ struct FeedbackSettingsView: View {
                           display: PersianDigits.percent)
                     .disabled(!model.sound)
             }
-            Section {
+            FormSection {
                 Button {
                     AppInfo.openSystemSettings()
                 } label: {
@@ -340,8 +339,8 @@ struct PanelsSettingsView: View {
     @EnvironmentObject private var model: SettingsModel
 
     var body: some View {
-        Form {
-            Section(header: Text("اندازه متن پنجره‌ها")) {
+        RTLForm {
+            FormSection(header: Text("اندازه متن پنجره‌ها")) {
                 SliderRow(title: "کلیپ‌بورد", value: $model.clipboardFont, range: 40...100)
                 sample(size: model.clipboardFont)
                 SliderRow(title: "جمله‌های آماده", value: $model.readyFont, range: 40...100)
