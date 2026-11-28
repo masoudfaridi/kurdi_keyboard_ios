@@ -336,7 +336,7 @@ public enum ProPainter {
 
     /// Draws the background directly (no cache): the small previews in the theme list.
     public static func paintBackground(_ c: CGContext, _ t: KeyboardTheme, _ w: CGFloat, _ h: CGFloat, _ d: CGFloat) {
-        guard let x = t.pro, w > 0, h > 0 else { return }
+        guard let x = t.pro, w > 0, h > 0, d > 0 else { return }
         c.saveGState()
         defer { c.restoreGState() }
         let full = CGRect(x: 0, y: 0, width: w, height: h)

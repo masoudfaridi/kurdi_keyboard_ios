@@ -177,7 +177,7 @@ public enum ThemeCatalog {
                               shadow: shadow, stroke: stroke, radiusDp: radius, borderless: borderless, pro: nil))
         }
 
-        func pro(_ id: String, _ name: String, _ dark: Bool) -> P {
+        fileprivate func pro(_ id: String, _ name: String, _ dark: Bool) -> P {
             return P(self, id, name, dark)
         }
 
@@ -411,15 +411,15 @@ public enum ThemeCatalog {
         let owner: Builder
         let id: String, name: String
         let x = KeyboardTheme.Pro()
-        var text: ARGB = 0xFFFFFFFF, hint: ARGB = 0xB3FFFFFF, accent: ARGB = 0xFF3B82F6, pressed: ARGB = 0x40FFFFFF
-        var radius: CGFloat = 8
+        var textV: ARGB = 0xFFFFFFFF, hintV: ARGB = 0xB3FFFFFF, accentV: ARGB = 0xFF3B82F6, pressedV: ARGB = 0x40FFFFFF
+        var radiusV: CGFloat = 8
 
         init(_ owner: Builder, _ id: String, _ name: String, _ dark: Bool) {
             self.owner = owner
             self.id = id
             self.name = name
             x.dark = dark
-            if !dark { text = 0xFF1F2937; hint = 0xFF6B7280; pressed = 0x22000000 }
+            if !dark { textV = 0xFF1F2937; hintV = 0xFF6B7280; pressedV = 0x22000000 }
         }
 
         func bg(_ c: ARGB...) -> P { x.bg = c; return self }
@@ -448,10 +448,10 @@ public enum ThemeCatalog {
         func art(_ a: Int, _ color: ARGB, _ color2: ARGB) -> P {
             x.art = a; x.artColor = color; x.artColor2 = color2; return self
         }
-        func text(_ t: ARGB, _ h: ARGB) -> P { text = t; hint = h; return self }
-        func accent(_ a: ARGB) -> P { accent = a; return self }
-        func pressed(_ c: ARGB) -> P { pressed = c; return self }
-        func radius(_ r: CGFloat) -> P { radius = r; return self }
+        func text(_ t: ARGB, _ h: ARGB) -> P { textV = t; hintV = h; return self }
+        func accent(_ a: ARGB) -> P { accentV = a; return self }
+        func pressed(_ c: ARGB) -> P { pressedV = c; return self }
+        func radius(_ r: CGFloat) -> P { radiusV = r; return self }
 
         func done() {
             // 2.6: the function keys differ only a little from the letter keys
@@ -461,15 +461,15 @@ public enum ThemeCatalog {
             // the artwork stays behind the keys: a backing plate under see-through keys
             if x.plate == KeyboardTheme.Pro.AUTO { x.plate = x.art != ProPainter.ART_NONE ? plateColor() : 0 }
             // Enter is only lightly tinted (ProPainter); its icon carries the accent color
-            let on: ARGB = x.dark ? ColorMath.mix(accent | 0xFF000000, 0xFFFFFFFF, 0.3)
-                : ColorMath.mix(accent | 0xFF000000, 0xFF000000, 0.12)
+            let on: ARGB = x.dark ? ColorMath.mix(accentV | 0xFF000000, 0xFFFFFFFF, 0.3)
+                : ColorMath.mix(accentV | 0xFF000000, 0xFF000000, 0.12)
             let key: ARGB = x.keyBottom != 0 ? x.keyBottom : x.bg[0]
             let fn: ARGB = x.fnBottom != 0 ? x.fnBottom : key
-            let pressedKey = ColorMath.over(key, pressed)
+            let pressedKey = ColorMath.over(key, pressedV)
             let stroke: ARGB = x.line != 0 ? x.line : 0
             owner.put(KeyboardTheme(id: id, name: name, bg: x.bg[0], key: key, keyPressed: pressedKey, fn: fn,
-                                    fnPressed: ColorMath.over(fn, pressed), text: text, hint: hint, accent: accent,
-                                    onAccent: on, shadow: 0, stroke: stroke, radiusDp: radius, borderless: false,
+                                    fnPressed: ColorMath.over(fn, pressedV), text: textV, hint: hintV, accent: accentV,
+                                    onAccent: on, shadow: 0, stroke: stroke, radiusDp: radiusV, borderless: false,
                                     pro: x))
         }
 
