@@ -37,6 +37,19 @@ open KurdiKeyboard.xcodeproj
 را در حساب توسعه‌دهنده بسازید (اگر Bundle ID را عوض کردید، App Group را در `Shared/Store/AppSettings.swift`
 و دو فایل `.entitlements` هم عوض کنید).
 
+### اجرا در شبیه‌ساز داخل مرورگر (Appetize.io، بدون مک)
+1. در GitHub به تب **Actions** بروید، آخرین اجرای سبز «iOS build» را باز کنید و از پایین صفحه
+   فایل **simulator-app** را دانلود کنید (یک zip که داخلش `KurdiKeyboard-simulator.zip` است).
+2. در [appetize.io](https://appetize.io) ثبت‌نام کنید و همان `KurdiKeyboard-simulator.zip` را آپلود کنید (Platform: iOS).
+3. شبیه‌ساز در مرورگر باز می‌شود. داخل آن:
+   Settings › General › Keyboard › Keyboards › Add New Keyboard › «کیبورد ماپریس»
+   و سپس روی آن بزنید و **Allow Full Access** را روشن کنید.
+4. برنامه «کیبورد ماپریس» را باز کنید، در کادر آزمایشی بزنید و با دکمه 🌐 کیبورد را عوض کنید.
+   تم‌ها را از تب «تم‌ها» عوض کنید و نتیجه را روی کیبورد ببینید.
+
+نکته: لرزش و صدا در شبیه‌ساز حس نمی‌شود؛ بقیه چیزها (تم‌ها، پاپ‌آپ‌ها، پیش‌بینی، تایپ کشویی با ماوس) کار می‌کنند.
+همین zip روی هر مک هم با کشیدن روی شبیه‌ساز Xcode نصب می‌شود.
+
 ### بدون مک
 با هر Push به GitHub، فایل `.github/workflows/ios.yml` پروژه را روی مک ابری GitHub می‌سازد و تست‌ها را اجرا می‌کند
 (تب Actions). برای نصب روی گوشی همچنان امضا با حساب اپل لازم است (مثلاً Codemagic یا یک مک).
