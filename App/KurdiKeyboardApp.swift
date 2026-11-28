@@ -5,12 +5,10 @@ struct KurdiKeyboardApp: App {
     @StateObject private var settings = SettingsModel.shared
     @Environment(\.scenePhase) private var scenePhase
 
-    init() {
-        // The app is a Persian app (fa.lproj, CFBundleLocalizations = [fa]), so iOS lays out SwiftUI and
-        // the UIKit parts (lists, navigation and tab bars) right-to-left on any phone language.
-        // Forcing only SwiftUI's layoutDirection on an English phone mirrored the text inside lists.
-        UIView.appearance().semanticContentAttribute = .forceRightToLeft
-    }
+    // Right-to-left comes from the app being a Persian app (fa.lproj, CFBundleLocalizations = [fa]):
+    // iOS then lays out SwiftUI and its UIKit parts (lists, bars) RTL on any phone language.
+    // Do NOT force it (SwiftUI layoutDirection or UIView.appearance().semanticContentAttribute):
+    // a forced direction makes list cells mirror their text.
 
     var body: some Scene {
         WindowGroup {
