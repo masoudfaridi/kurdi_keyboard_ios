@@ -34,6 +34,7 @@ targets:
       - path: Keyboard
         excludes:
           - "Resources/dict/NOTICE.txt"
+          - "**/*.md"
       - path: Shared
     settings:
       base:
@@ -53,6 +54,20 @@ targets:
         buildPhase: resources
     dependencies:
       - target: KurdiKeyboard
+  RenderTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RenderTests
+      - path: Shared
+      - path: Keyboard
+        excludes:
+          - "Info.plist"
+          - "Keyboard.entitlements"
+          - "**/*.md"
+          - "Resources/dict/NOTICE.txt"
+    dependencies:
+      - target: KurdiKeyboard
 schemes:
   KurdiKeyboard:
     build:
@@ -62,3 +77,4 @@ schemes:
     test:
       targets:
         - KurdiKeyboardTests
+        - RenderTests

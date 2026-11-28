@@ -34,3 +34,10 @@ jobs:
         with:
           name: build-log
           path: build.log
+      - name: Upload theme renders
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: theme-renders
+          path: /tmp/kk-renders
+          if-no-files-found: warn
