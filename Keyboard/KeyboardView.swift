@@ -181,7 +181,9 @@ final class KeyboardView: UIView {
         let lang = st?.language ?? "kr"
 
         func text(_ s: String, _ font: UIFont, _ col: UIColor, at p: CGPoint? = nil) {
-            drawText(s, font: font, color: col, center: p ?? CGPoint(x: r.midX, y: r.midY), glow: glow, ctx: ctx)
+            // labels never spill out of the key: shrink to its width
+            drawText(s, font: font, color: col, center: p ?? CGPoint(x: r.midX, y: r.midY), glow: glow, ctx: ctx,
+                     maxWidth: p == nil ? r.width - 6 : .greatestFiniteMagnitude)
         }
         func symbol(_ name: String, _ col: UIColor, size: CGFloat? = nil) {
             drawSymbol(name, color: col, center: CGPoint(x: r.midX, y: r.midY), size: size ?? iconSize, glow: glow)
@@ -313,7 +315,13 @@ final class KeyboardView: UIView {
         return String(Character(u))
     }
 
-    private func drawText(_ s: String, font: UIFont, color: UIColor, center: CGPoint, glow: CGFloat, ctx: CGContext) {
+    private func drawText(_ s: String, font: UIFont, color: UIColor, center: CGPoint, glow: CGFloat, ctx: CGContext,
+                          maxWidth: CGFloat = .greatestFiniteMagnitude) {
+        var font = font
+        let natural = (s as NSString).size(withAttributes: [.font: font]).width
+        if natural > maxWidth, maxWidth > 4 {
+            font = font.withSize(max(8, font.pointSize * maxWidth / natural))
+        }
         let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: color]
         let size = (s as NSString).size(withAttributes: attrs)
         ctx.saveGState()
