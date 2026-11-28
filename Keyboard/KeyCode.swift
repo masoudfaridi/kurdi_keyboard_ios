@@ -51,6 +51,7 @@ enum KeyCode {
     static let langFa = -172
     static let langKr = -173
     static let toggleTopRow = -174
+    static let themePicker = -175        // iOS: theme panel inside the keyboard
     static let legacyToolsToggle = -999999
 
     static let space = 32

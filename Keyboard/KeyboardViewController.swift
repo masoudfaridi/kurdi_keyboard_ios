@@ -70,7 +70,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
         let root = view!
         root.semanticContentAttribute = .forceLeftToRight
 
-        theme = ThemeCatalog.forId(settings.themeId)
+        theme = currentTheme()
         strip = SuggestionStripView(theme: theme)
         toolbar = ToolbarView(theme: theme)
 
@@ -157,7 +157,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
 
     private func reloadSettings() {
         let s = settings
-        theme = ThemeCatalog.forId(s.themeId)
+        theme = currentTheme()
         feedback.reload(s)
         feedback.hasFullAccess = hasFullAccess
         keyboardView.theme = theme
@@ -200,6 +200,24 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
         if layoutId.hasPrefix("qwerty") { showLayout(letterLayoutId(language)) }
         refreshTopBar()
         keyboardView.setNeedsDisplay()
+    }
+
+    /// The theme picked last: in the app (needs Full Access to be readable here) or in the keyboard's
+    /// own theme panel (kept in the extension's defaults, works without Full Access).
+    private func currentTheme() -> KeyboardTheme {
+        let local = UserDefaults.standard
+        if let id = local.string(forKey: "kb_theme"), local.double(forKey: "kb_theme_at") >= settings.themeChangedAt {
+            return ThemeCatalog.forId(id)
+        }
+        return ThemeCatalog.forId(settings.themeId)
+    }
+
+    private func pickThemeInKeyboard(_ t: KeyboardTheme) {
+        UserDefaults.standard.set(t.id, forKey: "kb_theme")
+        UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "kb_theme_at")
+        if hasFullAccess { settings.themeId = t.id }   // keep the app in step when allowed
+        feedback.tick()
+        reloadSettings()                               // closes the panel and redraws in the new theme
     }
 
     // MARK: field start (Android onStartInput / onStartInputView)
@@ -546,7 +564,7 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
         case KeyCode.wwwCom:
             insert("www..com")
             proxy.adjustTextPosition(byCharacterOffset: -4)
-        case KeyCode.clipboard, KeyCode.readySentences, KeyCode.contacts:
+        case KeyCode.clipboard, KeyCode.readySentences, KeyCode.contacts, KeyCode.themePicker:
             togglePanel(code)
         case KeyCode.options:
             toast("برای تنظیمات، برنامه «کیبورد ماپریس» را باز کنید")
@@ -635,6 +653,11 @@ final class KeyboardViewController: UIInputViewController, KeyboardViewDelegate 
             e.onSpace = { [weak self] in self?.insert(" ") }
             e.onClose = { [weak self] in self?.closePanel() }
             p = e
+        case KeyCode.themePicker:
+            let tp = ThemePanel(theme: theme)
+            tp.onPick = { [weak self] t in self?.pickThemeInKeyboard(t) }
+            tp.onClose = { [weak self] in self?.closePanel() }
+            p = tp
         default:
             let kind: ListPanel.Kind = code == KeyCode.clipboard ? .clipboard : code == KeyCode.readySentences ? .ready : .contacts
             let font = code == KeyCode.clipboard ? settings.clipboardFont : settings.readyFont

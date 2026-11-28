@@ -27,6 +27,7 @@ public final class AppSettings {
     // MARK: keys (same names as on Android so exported values are recognisable)
     public enum Key {
         public static let theme = "pref_list_theme_selector"
+        public static let themeChangedAt = "theme_changed_at"
         public static let fontSize = "prefseekbarfont"               // percent, 100 = normal
         public static let keyboardHeight = "prefseekbarsizeH"         // percent, 100 = normal
         public static let showPreview = "prefnotshowpreview"          // key preview bubble on press
@@ -65,7 +66,12 @@ public final class AppSettings {
     private func int(_ k: String, _ def: Int) -> Int { defaults.object(forKey: k) == nil ? def : defaults.integer(forKey: k) }
     private func string(_ k: String, _ def: String) -> String { defaults.string(forKey: k) ?? def }
 
-    public var themeId: String { get { string(Key.theme, KeyboardThemeDefaults.defaultId) } set { defaults.set(newValue, forKey: Key.theme) } }
+    public var themeId: String {
+        get { string(Key.theme, KeyboardThemeDefaults.defaultId) }
+        set { defaults.set(newValue, forKey: Key.theme); defaults.set(Date().timeIntervalSince1970, forKey: Key.themeChangedAt) }
+    }
+    /// when the app last chose a theme (the keyboard compares it with a theme picked inside the keyboard)
+    public var themeChangedAt: Double { defaults.double(forKey: Key.themeChangedAt) }
     public var fontSizePercent: Int { get { int(Key.fontSize, 100) } set { defaults.set(newValue, forKey: Key.fontSize) } }
     public var keyboardHeightPercent: Int { get { int(Key.keyboardHeight, 100) } set { defaults.set(newValue, forKey: Key.keyboardHeight) } }
     public var showPreview: Bool { get { bool(Key.showPreview, true) } set { defaults.set(newValue, forKey: Key.showPreview) } }

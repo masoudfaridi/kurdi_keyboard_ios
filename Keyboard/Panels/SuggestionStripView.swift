@@ -141,10 +141,11 @@ final class SuggestionStripView: UIView {
 final class ToolbarView: UIView {
 
     enum Tool: Int, CaseIterable {
-        case ready, selectAll, copy, cursorBack, cursorForward, cut, paste, clipboard, contacts, settings
+        case ready, theme, selectAll, copy, cursorBack, cursorForward, cut, paste, clipboard, contacts, settings
         var symbol: String {
             switch self {
             case .ready: return "text.badge.plus"
+            case .theme: return "paintpalette"
             case .selectAll: return "selection.pin.in.out"
             case .copy: return "doc.on.doc"
             case .cursorBack: return "arrow.right"        // RTL: "back" moves the cursor right on screen
@@ -159,6 +160,7 @@ final class ToolbarView: UIView {
         var code: Int {
             switch self {
             case .ready: return KeyCode.readySentences
+            case .theme: return KeyCode.themePicker
             case .selectAll: return KeyCode.selectAll
             case .copy: return KeyCode.copy
             case .cursorBack: return KeyCode.cursorBack

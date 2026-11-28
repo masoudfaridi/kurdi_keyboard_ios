@@ -31,6 +31,26 @@ jobs:
           mkdir -p sim
           ditto -c -k --sequesterRsrc --keepParent "$APP" sim/KurdiKeyboard-simulator.zip
           ls -la sim
+      - name: Build for iPhone (unsigned .ipa, to be signed by Sideloadly / AltStore / your own certificate)
+        run: |
+          set -o pipefail
+          xcodebuild -project KurdiKeyboard.xcodeproj -scheme KurdiKeyboard -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/dev \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tee device.log | grep -E "error:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" device.log
+          APP=build/dev/Build/Products/Release-iphoneos/KurdiKeyboard.app
+          ls "$APP/PlugIns"
+          rm -rf ipa && mkdir -p ipa/Payload
+          cp -R "$APP" ipa/Payload/
+          (cd ipa && zip -qry ../sim/KurdiKeyboard-unsigned.ipa Payload)
+          ls -la sim
+      - name: Upload iPhone ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: iphone-ipa
+          path: sim/KurdiKeyboard-unsigned.ipa
+          if-no-files-found: error
       - name: Upload simulator app
         uses: actions/upload-artifact@v4
         with:
